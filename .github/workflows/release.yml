@@ -1,0 +1,59 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install optional renderers
+        run: pip install reportlab python-docx
+      - name: Run the inkflow test suite
+        run: python -m unittest discover -s skills/inkflow/scripts -p "test_*.py"
+
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the plugin ZIP
+        run: |
+          python - <<'PY'
+          import os, zipfile
+          tag = os.environ["GITHUB_REF_NAME"]
+          out = f"inkflow-{tag}.zip"
+          skip_dirs = {".git", ".github", "__pycache__"}
+          with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
+              for root, dirs, files in os.walk("."):
+                  dirs[:] = [d for d in dirs if d not in skip_dirs]
+                  for name in files:
+                      if name.endswith((".pyc", ".sqlite3")):
+                          continue
+                      path = os.path.join(root, name)
+                      zf.write(path, os.path.relpath(path, "."))
+          print("built", out)
+          PY
+
+      - name: Publish the GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Inkflow ${{ github.ref_name }}
+          generate_release_notes: true
+          files: inkflow-${{ github.ref_name }}.zip
