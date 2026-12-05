@@ -1,0 +1,32 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  core-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install optional renderers
+        run: pip install reportlab python-docx
+
+      - name: Run the inkflow test suite
+        run: python -m unittest discover -s skills/inkflow/scripts -p "test_*.py" -v
+
+      - name: Doctor check
+        run: python skills/inkflow/scripts/inkflow.py doctor
+
+      - name: Manifest sanity
+        run: python -c "import json; json.load(open('kimi.plugin.json', encoding='utf-8')); json.load(open('locales/zh-CN.json', encoding='utf-8')); print('manifests parse OK')"
