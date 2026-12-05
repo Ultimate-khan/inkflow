@@ -1,0 +1,33 @@
+{
+  "$schema": "https://catalog.msh.team/misc/kimi.plugin.schema.json",
+  "name": "inkflow",
+  "version": "0.1.0",
+  "description": "Goal-driven book production studio: research readers and niches with an evidence-enforced five-choice gate, develop an original voice, write and revise manuscripts with versioned story memory, produce EPUB/PDF/DOCX editions, design covers, prepare KDP/Lulu publication, and track royalties and ads against your income goal.",
+  "keywords": ["self-publishing", "kdp", "kindle", "ebook", "paperback", "book writing", "book cover", "niche research", "royalties", "amazon ads"],
+  "author": "Local developer",
+  "license": "MIT",
+  "skillInstructions": "Inkflow guides a book from income goal to published edition. Always start with `python skills/inkflow/scripts/inkflow.py doctor` and the guide operations; the toolkit enforces its stage gates in code — when it returns BLOCKED, read the reasons and complete the missing step instead of working around it. Keep replies short and end with the author's current decision.",
+  "interface": {
+    "displayName": "Inkflow",
+    "shortDescription": "Goal-driven book production studio",
+    "longDescription": "Goal-driven book production studio: research readers and niches with an evidence-enforced five-choice gate, develop an original voice, write and revise manuscripts with versioned story memory, produce EPUB/PDF/DOCX editions, design covers, prepare KDP/Lulu publication, and track royalties and ads against your income goal.",
+    "developerName": "Local developer",
+    "websiteURL": "",
+    "iconUrl": "",
+    "category": "PRODUCTIVITY",
+    "defaultLocale": "en-US",
+    "locales": "./locales/",
+    "tryPrompts": [
+      "Help me build a book publishing business toward a monthly income goal",
+      "Research five niches and help me pick my first book idea",
+      "Turn my draft manuscript into a publishable KDP package"
+    ],
+    "skillOverrides": {
+      "inkflow": {
+        "displayName": "Inkflow",
+        "description": "Goal-driven book production studio: evidence-gated niche research, original voice development, versioned manuscript drafting, EPUB/PDF/DOCX production, cover design, KDP/Lulu publish preparation, and royalty/ad tracking against your income goal."
+      }
+    }
+  },
+  "skills": "./skills/"
+}

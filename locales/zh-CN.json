@@ -1,0 +1,17 @@
+{
+  "displayName": "Inkflow",
+  "shortDescription": "在 Kimi 中使用 Inkflow",
+  "longDescription": "目标驱动的图书创作工作室：以证据强制门槛的五选一做读者与品类调研，打磨原创文风，在带版本的故事记忆中撰写与修订书稿，产出 EPUB/PDF/DOCX 版本，设计封面，准备 KDP/Lulu 出版，并围绕收入目标跟踪版税与广告投入。",
+  "developerName": "Local developer",
+  "tryPrompts": [
+    "帮我打造一个以月收入为目标的图书出版业务",
+    "调研五个品类并帮我选定第一个图书选题",
+    "把我的书稿草稿变成可出版的 KDP 文件包"
+  ],
+  "skillOverrides": {
+    "inkflow": {
+      "displayName": "Inkflow",
+      "description": "目标驱动的图书创作工作室：证据门槛的品类调研、原创文风打磨、带版本的书稿撰写、EPUB/PDF/DOCX 产出、封面设计、KDP/Lulu 出版准备，以及围绕收入目标的版税与广告跟踪。"
+    }
+  }
+}
