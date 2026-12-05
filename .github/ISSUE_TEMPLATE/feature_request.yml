@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest an improvement or a new capability
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before suggesting, please read the ground rules in CONTRIBUTING.md:
+        gates live in code, honesty beats capability, and core features stay
+        stdlib-only.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: The author or developer pain point, in concrete terms.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: What should happen, and what should the toolkit refuse to do?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Research gate
+        - Voice and drafting
+        - Editorial review
+        - Covers and design
+        - Production and export
+        - Publishing
+        - Money and marketing
+        - Plugin packaging
+        - Other
+    validations:
+      required: true

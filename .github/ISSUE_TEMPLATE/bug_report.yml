@@ -1,0 +1,44 @@
+name: Bug report
+description: Something in the toolkit or workflow is broken
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Inkflow's gates are supposed to be strict — a
+        `BLOCKED` with clear reasons is working as intended; a crash, a wrong
+        result or a silent skip is a bug.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, what actually happened.
+    validations:
+      required: true
+  - type: textarea
+    id: cli
+    attributes:
+      label: Command and output
+      description: Paste the exact inkflow.py command and its JSON envelope (remove any private paths or names).
+      render: text
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.12"
+  - type: textarea
+    id: tests
+    attributes:
+      label: Does the test suite pass on your machine?
+      description: Output of `python -m unittest discover -s skills/inkflow/scripts -p "test_*.py"`

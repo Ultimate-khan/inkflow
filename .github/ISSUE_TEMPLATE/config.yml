@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/Ultimate-khan/inkflow/discussions
+    about: Open-ended questions, show-and-tell and roadmap chat belong in Discussions.
